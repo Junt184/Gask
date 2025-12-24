@@ -1,11 +1,11 @@
 # Step-by-Step 开发手册 (Agent 执行专用)
 
 ## Phase 1: 环境搭建与基础架构
-*   **任务**: 初始化 Go Module，配置 Gin 骨架，编写 Docker Compose (MySQL 8.0, Redis 6.0)。集成 Zap 日志库和 Viper 配置库。
+*   **任务**: 初始化 Go Module，配置 Gin 骨架，编写 Docker Compose (MySQL 8.0)。集成 Zap 日志库和 Viper 配置库。
 *   **准入条件**: 无。
 *   **单元测试指标**:
     *   `make up` 能一键启动所有依赖容器。
-    *   `/health` 接口返回 200 OK，并包含 DB 和 Redis 的连接状态检查。
+    *   `/health` 接口返回 200 OK，并包含 DB 连接状态检查。
 
 ## Phase 2: 核心引擎实现 (Core Engine)
 *   **任务**: 实现 `MaskingStrategy` 接口的多个实现类 (Mask, Hash, FPE)。实现基于 `regexp` 的匹配器。
@@ -16,7 +16,7 @@
     *   **覆盖率**: 核心算法包测试覆盖率 > 90%。
 
 ## Phase 3: 持久化与管理 API
-*   **任务**: 使用 GORM 实现 MySQL 交互。实现策略的 CRUD 接口。实现 Redis 缓存同步机制（Write-Through 或 Pub/Sub 通知）。
+*   **任务**: 使用 GORM 实现 MySQL 交互。实现策略的 CRUD 接口。实现内存缓存同步机制（定时轮询或通知）。
 *   **准入条件**: 核心引擎已通过测试。
 *   **单元测试指标**:
     *   创建策略后，能在 10ms 内从缓存层读取到。
@@ -27,7 +27,7 @@
 *   **准入条件**: 策略管理 API 已调通。
 *   **单元测试指标**:
     *   **复杂 JSON 测试**: 能够处理 3 层以上嵌套 JSON 的脱敏。
-    *   **容错测试**: 当 Redis 挂掉时，中间件应降级为“直连 DB”或“放行/阻断”（根据配置），不能 Panic。
+    *   **容错测试**: 当 DB 挂掉时，中间件应降级为“放行/阻断”（根据配置），不能 Panic。
 
 ## Phase 5: 安全性加固与交付
 *   **任务**: 审计日志异步写入优化 (Channel 缓冲)。API 鉴权 (JWT)。

@@ -1,0 +1,14 @@
+{"level":"INFO","ts":"2025-12-24T22:02:46.966+0800","caller":"server/main.go:25","msg":"Starting DataVeil Server...","port":8080}
+{"level":"FATAL","ts":"2025-12-24T22:02:47.024+0800","caller":"server/main.go:29","msg":"Failed to connect to database","error":"Error 1049 (42000): Unknown database 'data_veil'"}
+{"level":"INFO","ts":"2025-12-24T22:02:53.522+0800","caller":"server/main.go:25","msg":"Starting DataVeil Server...","port":8080}
+{"level":"FATAL","ts":"2025-12-24T22:02:53.605+0800","caller":"server/main.go:29","msg":"Failed to connect to database","error":"Error 1049 (42000): Unknown database 'data_veil'"}
+{"level":"INFO","ts":"2025-12-24T22:03:13.878+0800","caller":"server/main.go:25","msg":"Starting DataVeil Server...","port":8080}
+{"level":"INFO","ts":"2025-12-24T22:03:13.886+0800","caller":"repository/db.go:32","msg":"Database connection established successfully"}
+{"level":"INFO","ts":"2025-12-24T22:19:23.636+0800","caller":"server/main.go:30","msg":"Starting DataVeil Server...","port":8080}
+{"level":"INFO","ts":"2025-12-24T22:19:23.679+0800","caller":"repository/db.go:36","msg":"Database connection established successfully"}
+{"level":"FATAL","ts":"2025-12-24T22:19:23.680+0800","caller":"server/main.go:73","msg":"Listen: %s\n","error":"listen tcp :8080: bind: address already in use"}
+{"level":"INFO","ts":"2025-12-24T22:21:10.442+0800","caller":"server/main.go:30","msg":"Starting DataVeil Server...","port":8080}
+{"level":"INFO","ts":"2025-12-24T22:21:10.445+0800","caller":"repository/db.go:36","msg":"Database connection established successfully"}
+{"level":"INFO","ts":"2025-12-24T22:41:46.616+0800","caller":"server/main.go:32","msg":"Starting DataVeil Server...","port":8080}
+{"level":"INFO","ts":"2025-12-24T22:41:46.735+0800","caller":"repository/db.go:42","msg":"Database connection established successfully"}
+{"level":"FATAL","ts":"2025-12-24T22:41:46.736+0800","caller":"server/main.go:93","msg":"Listen: %s\n","error":"listen tcp :8080: bind: address already in use"}

@@ -17,8 +17,8 @@ graph TD
     API_Gateway -->|2. 提取特征| Engine[核心脱敏引擎]
     
     subgraph Core_Engine
-        Engine -->|2.1 获取策略| Cache[Redis 策略缓存]
-        Cache --Miss--> DB[(MySQL 策略库)]
+        Engine -->|2.1 获取策略| Cache[内存策略缓存]
+        Cache --Miss/Expired--> DB[(MySQL 策略库)]
         Engine -->|2.2 识别敏感字段| Matcher[匹配器 (Regex/Tag)]
         Matcher -->|2.3 执行算法| Worker[算法执行器 (FPE/Hash/Replace)]
     end

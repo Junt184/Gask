@@ -1,0 +1,16 @@
+server:
+  port: 8080
+  mode: debug
+
+database:
+  driver: mysql
+  # 生产环境请通过环境变量 VEIL_DATABASE_SOURCE 覆盖此配置
+  # source: "root:toor@tcp(127.0.0.1:3306)/data_veil?charset=utf8mb4&parseTime=True&loc=Local"
+  source: "root:toor@tcp(127.0.0.1:3306)/data_veil?charset=utf8mb4&parseTime=True&loc=Local"
+  max_idle_conns: 10
+  max_open_conns: 100
+  conn_max_lifetime: 180 # 3分钟，小于 MySQL 默认的 8小时
+
+log:
+  level: info
+  filename: "app.log"

@@ -19,10 +19,10 @@ DataVeil 是一个高性能、符合《数据安全法》要求的敏感数据�
 
 详见 [docs/TDD.md](./docs/TDD.md)
 
-*   **技术栈**: Golang (Gin), GORM, Redis, MySQL 8.0
+*   **技术栈**: Golang (Gin), GORM, MySQL 8.0
 *   **核心组件**:
     *   **Core Engine**: 负责正则匹配与脱敏算法执行。
-    *   **Rule Manager**: 策略配置与热加载。
+    *   **Rule Manager**: 策略配置与热加载（基于内存缓存）。
     *   **Audit Collector**: 异步高吞吐审计日志收集。
 
 ## 🚀 快速开始
@@ -38,7 +38,7 @@ DataVeil 是一个高性能、符合《数据安全法》要求的敏感数据�
 git clone https://github.com/hik/data-veil.git
 cd data-veil
 
-# 2. 启动依赖设施 (MySQL, Redis)
+# 2. 启动依赖设施 (MySQL)
 make up 
 
 # 3. 运行服务
